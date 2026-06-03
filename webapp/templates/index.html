@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flood Segmentation — UNet v1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">~</span>
+      <div>
+        <h1>Flood Segmentation</h1>
+        <p>UNet v1 &middot; PyTorch &middot; ResNet50-free baseline</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#predict">Dự đoán</a>
+      <a href="#charts">Biểu đồ huấn luyện</a>
+      <a href="#metrics">Chỉ số test</a>
+    </nav>
+  </header>
+
+  {% if not model_ready %}
+  <section class="banner banner-warn">
+    <strong>Chưa load được model.</strong>
+    <p>{{ load_error }}</p>
+    <p>Hãy chạy notebook <code>flood_segmentation_v1_export.ipynb</code>, tải
+      các file đầu ra <code>unet_flood_v1.pth</code>,
+      <code>training_history.json</code>,
+      <code>test_metrics.json</code> và copy vào thư mục
+      <code>flood_web_app/models/</code>, sau đó khởi động lại server.</p>
+  </section>
+  {% endif %}
+
+  <main>
+    <!-- ============== PREDICT ============== -->
+    <section id="predict" class="card">
+      <h2>1. Dự đoán ảnh mới</h2>
+      <p class="muted">Tải lên ảnh khu vực ngập, model sẽ tô đỏ vùng nước.
+        Ảnh được resize về 256×256 trước khi đưa vào UNet.</p>
+
+      <form id="upload-form" enctype="multipart/form-data">
+        <label for="file" class="file-drop">
+          <input type="file" id="file" name="image" accept="image/*" required />
+          <div class="drop-inner">
+            <span class="drop-icon">+</span>
+            <span class="drop-text">Chọn ảnh hoặc kéo thả vào đây</span>
+            <span id="file-name" class="muted small"></span>
+          </div>
+        </label>
+        <button id="submit-btn" type="submit" {% if not model_ready %}disabled{% endif %}>
+          Dự đoán
+        </button>
+      </form>
+
+      <div id="predict-result" class="hidden">
+        <div class="result-grid">
+          <figure>
+            <img id="img-original" alt="Ảnh gốc" />
+            <figcaption>Ảnh gốc (256×256)</figcaption>
+          </figure>
+          <figure>
+            <img id="img-mask" alt="Mask dự đoán" />
+            <figcaption>Mask dự đoán</figcaption>
+          </figure>
+          <figure>
+            <img id="img-overlay" alt="Overlay" />
+            <figcaption>Ảnh + Mask (overlay)</figcaption>
+          </figure>
+        </div>
+        <div id="stats-grid" class="stats-grid"></div>
+      </div>
+      <div id="predict-error" class="error hidden"></div>
+      <div id="predict-loading" class="loading hidden">Đang xử lý…</div>
+    </section>
+
+    <!-- ============== CHARTS ============== -->
+    <section id="charts" class="card">
+      <h2>2. Biểu đồ huấn luyện</h2>
+      <p class="muted">Lấy từ <code>training_history.json</code> sinh bởi notebook v1.</p>
+
+      <div id="history-missing" class="muted hidden">
+        Chưa có dữ liệu lịch sử. Hãy copy <code>training_history.json</code>
+        vào <code>models/</code>.
+      </div>
+
+      <div id="charts-grid" class="charts-grid hidden">
+        <div class="chart-box"><canvas id="loss-chart"></canvas></div>
+        <div class="chart-box"><canvas id="iou-chart"></canvas></div>
+        <div class="chart-box"><canvas id="acc-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============== METRICS ============== -->
+    <section id="metrics" class="card">
+      <h2>3. Kết quả trên tập test</h2>
+      <p class="muted">Sinh từ <code>evaluate_predictions()</code> trong notebook v1.</p>
+      <div id="test-metrics" class="metric-cards muted">Đang tải…</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>UNet · n_channels=3 · n_classes=2 · input 256×256</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

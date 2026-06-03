@@ -1,0 +1,280 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121b2e;
+  --panel-soft: #182341;
+  --border: #233153;
+  --accent: #4cc2ff;
+  --accent-2: #ff6b6b;
+  --ok: #38d39f;
+  --warn: #ffb454;
+  --text: #e6ecf5;
+  --muted: #8b97b3;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: linear-gradient(180deg, #0a1020 0%, #0c1428 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+               Ubuntu, Cantarell, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- TopBar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 18, 32, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand .logo {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent) 0%, #2b7fff 100%);
+  color: #06122a; font-weight: 800; border-radius: 12px;
+  font-size: 20px;
+}
+.brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+.brand p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.topbar nav a { margin-left: 22px; font-size: 14px; color: var(--muted); }
+.topbar nav a:hover { color: var(--text); }
+
+/* ---------- Main ---------- */
+main {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+}
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* ---------- Banner ---------- */
+.banner {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.banner-warn {
+  background: rgba(255, 180, 84, 0.08);
+  border-color: rgba(255, 180, 84, 0.35);
+}
+.banner code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* ---------- Upload ---------- */
+.file-drop {
+  display: block;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+  background: var(--panel-soft);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin-top: 14px;
+}
+.file-drop:hover,
+.file-drop.dragover {
+  border-color: var(--accent);
+  background: rgba(76, 194, 255, 0.06);
+}
+.file-drop input { display: none; }
+.drop-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.drop-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(76, 194, 255, 0.12);
+  color: var(--accent);
+  display: grid; place-items: center;
+  font-size: 28px; line-height: 1;
+}
+.drop-text { font-weight: 600; }
+
+button {
+  margin-top: 14px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #06122a;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+button:hover { filter: brightness(1.08); }
+button:disabled {
+  background: var(--panel-soft);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Predict result ---------- */
+.hidden { display: none !important; }
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.result-grid figure {
+  margin: 0;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.result-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    linear-gradient(45deg, #1a253f 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, #1a253f 25%, transparent 25%) 0 0 / 16px 16px,
+    #14203a;
+}
+.result-grid figcaption {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.stats-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.stat-card {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat-card .label {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stat-card .value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: var(--text);
+}
+.stat-card .value.red { color: var(--accent-2); }
+.stat-card .value.green { color: var(--ok); }
+.stat-card .value.blue { color: var(--accent); }
+
+.error {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  color: #ffb4b4;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+.loading {
+  margin-top: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Charts ---------- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.chart-box {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  height: 280px;
+}
+.chart-box canvas { width: 100% !important; height: 100% !important; }
+@media (max-width: 800px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr; }
+  .topbar nav { display: none; }
+}
+
+/* ---------- Test Metrics ---------- */
+.metric-cards {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.metric-cards.muted { color: inherit; }
+.metric-card {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.metric-card .name {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.metric-card .num {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 22px;
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- Model artifacts (download from GitHub Release instead) ----
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.h5
+
+# ---- Runtime uploads / cache ----
+webapp/static/uploads/*
+!webapp/static/uploads/.gitkeep
+classical/static/uploads/*
+!classical/static/uploads/.gitkeep
+
+# ---- Logs ----
+*.log
