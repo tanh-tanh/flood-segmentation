@@ -1,7 +1,7 @@
-# webapp — Flood Segmentation (UNet v7b)
+# webapp — Flood Segmentation (UNet v6)
 
 Flask web demo dùng UNet với encoder ResNet34 (pretrained ImageNet) — kết quả tốt
-nhất trong loạt thử nghiệm v1–v7b.
+nhất trong loạt thử nghiệm v1–v6.
 
 ## Cài đặt
 
@@ -16,16 +16,16 @@ pip install -r requirements.txt
 
 ## Lấy weights
 
-`custom_unet_resnet34_v7b.pth` (~106 MB) **không nằm trong git** — tải từ
+`custom_unet_resnet34_v6.pth` (~106 MB) **không nằm trong git** — tải từ
 [GitHub Releases](../../releases) của repo, đặt vào `models/`:
 
 ```
 webapp/models/
-├── custom_unet_resnet34_v7b.pth     # ← tải về
-└── training_history_v7b.json        # đã có sẵn
+├── custom_unet_resnet34_v6.pth     # ← tải về
+└── training_history_v6.json        # đã có sẵn
 ```
 
-Hoặc tự huấn luyện lại bằng [`../notebooks/v7b_custom_backbone.ipynb`](../notebooks/v7b_custom_backbone.ipynb).
+Hoặc tự huấn luyện lại bằng [`../notebooks/v6_custom_backbone.ipynb`](../notebooks/v6_custom_backbone.ipynb).
 
 ## Chạy
 

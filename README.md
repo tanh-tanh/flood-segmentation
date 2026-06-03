@@ -4,14 +4,9 @@ Claude - Build app lên và viết docs
 # Flood Segmentation
 
 Phát hiện và phân vùng (segmentation) vùng ngập lũ trên ảnh hàng không / vệ tinh,
-gồm hai cách tiếp cận:
 
-| Hướng tiếp cận | Thư mục | Mô tả |
-|----------------|---------|------|
-| Deep Learning  | [`webapp/`](webapp/)       | Flask + UNet (ResNet34 encoder) — kết quả tốt nhất (v7b) |
-| Classical CV   | [`classical/`](classical/) | Flask + OpenCV (color/threshold) — phiên bản cơ sở để so sánh |
 
-Notebook huấn luyện (v1 → v7b) nằm trong [`notebooks/`](notebooks/) — xem
+Notebook huấn luyện (v1 → v6) nằm trong [`notebooks/`](notebooks/) — xem
 [`notebooks/README.md`](notebooks/README.md) để biết sự khác nhau giữa các phiên bản.
 
 ---
@@ -20,7 +15,7 @@ Notebook huấn luyện (v1 → v7b) nằm trong [`notebooks/`](notebooks/) — 
 
 ```
 flood-segmentation/
-├── webapp/              # Flask app + UNet v7 (DL)
+├── webapp/              # Flask app + UNet v6 (DL)
 │   ├── app.py
 │   ├── model.py         # UNetPretrained (ResNet34 encoder + custom decoder)
 │   ├── predictor.py     # load weights + inference
@@ -28,13 +23,7 @@ flood-segmentation/
 │   ├── templates/       # index.html
 │   ├── models/          # .pth weights (gitignored — tải từ Release)
 │   └── requirements.txt
-├── classical/           # Flask app + OpenCV (baseline)
-│   ├── app.py
-│   ├── flood_detector.py
-│   ├── templates/
-│   └── requirements.txt
-├── notebooks/           # 7 notebook training v1–v7
-├── scripts/             # script helper (export notebook v1)
+├── notebooks/           # 6 notebook training v1–v6
 ├── docs/
 │   └── ARCHITECTURE.md  # mô tả tiến hoá model qua các phiên bản
 ├── .gitignore
@@ -44,7 +33,7 @@ flood-segmentation/
 
 ---
 
-## Chạy nhanh — Web app (UNet v7)
+## Chạy nhanh — Web app (UNet v6)
 
 ```powershell
 cd webapp
@@ -53,7 +42,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Tải file weight `custom_unet_resnet34_v7b.pth` từ **GitHub Releases** của repo này
+Tải file weight `custom_unet_resnet34_v6.pth` từ **GitHub Releases** của repo này
 và đặt vào `webapp/models/`. Sau đó:
 
 ```powershell
@@ -62,7 +51,7 @@ python app.py
 
 Mở <http://localhost:5000>, upload ảnh, bấm **Dự đoán**.
 
-> Chưa có weight? Mở [`notebooks/v7b_custom_backbone.ipynb`](notebooks/v7b_custom_backbone.ipynb)
+> Chưa có weight? Mở [`notebooks/v6_custom_backbone.ipynb`](notebooks/v6_custom_backbone.ipynb)
 > trên Kaggle/Colab để huấn luyện và xuất ra `.pth`.
 
 ---

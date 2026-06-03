@@ -1,6 +1,6 @@
 # Notebooks — Tiến hoá model qua các phiên bản
 
-Mỗi notebook là một bước thử nghiệm. Phiên bản cuối cùng (`v7`) tốt nhất được dùng cho
+Mỗi notebook là một bước thử nghiệm. Phiên bản cuối cùng (`v6`) tốt nhất được dùng cho
 web app trong [`../webapp/`](../webapp/).
 
 | File                          | Backbone        | Loss            | Đặc điểm                                 |
@@ -25,7 +25,7 @@ web app trong [`../webapp/`](../webapp/).
   nbstripout v4.ipynb v4_5.ipynb v5.ipynb
   ```
 
-- Các notebook đã sạch output (`v6`, `v7`, `v7b`) chỉ ~30 KB.
+- Notebook đã sạch output (`v6`) chỉ ~30 KB.
 
 ## Cách chạy
 
